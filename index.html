@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Reynald E. Volpane — Computer Science graduate, developer, and technical support professional.">
+  <title>Reynald E. Volpane | IT & Computer Science Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#08111f;--panel:#101d30;--panel2:#13243a;--text:#edf4ff;--muted:#a8b7ca;--accent:#58e0c1;--line:rgba(190,215,245,.13)}
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 82% 5%,rgba(45,130,160,.17),transparent 28%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,17,31,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font:700 1.12rem "Space Grotesk";letter-spacing:.04em}.brand span{color:var(--accent)}
+    .navlinks{display:flex;gap:26px;color:var(--muted);font-size:.92rem}.navlinks a:hover{color:var(--accent)}
+    .menu{display:none;background:none;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px 12px}
+    .hero{min-height:650px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:70px;padding:85px 0 90px}
+    .eyebrow{color:var(--accent);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+    h1,h2,h3{font-family:"Space Grotesk";line-height:1.12;margin:0}
+    h1{font-size:clamp(2.8rem,6vw,5.3rem);letter-spacing:-.055em;margin:18px 0}
+    h1 span{color:var(--accent)}
+    .hero p{color:var(--muted);font-size:1.08rem;max-width:620px}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:10px;font-weight:700;border:1px solid var(--line);transition:.2s}
+    .btn.primary{background:var(--accent);color:#062019;border-color:var(--accent)}.btn:hover{transform:translateY(-3px)}
+    .portrait-wrap{position:relative;justify-self:center;width:min(350px,85%);padding:12px;border:1px solid rgba(88,224,193,.45);border-radius:28px;background:linear-gradient(145deg,rgba(88,224,193,.15),rgba(255,255,255,.02));box-shadow:0 30px 90px rgba(0,0,0,.3)}
+    .portrait-wrap:before{content:"";position:absolute;inset:22px -18px -18px 22px;border:1px solid rgba(88,224,193,.25);border-radius:28px;z-index:-1}
+    .portrait{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border-radius:19px;background:#fff}
+    section{padding:88px 0;border-top:1px solid var(--line)}
+    .section-kicker{color:var(--accent);font-size:.76rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px}
+    h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em;margin-bottom:18px}
+    .lead{color:var(--muted);max-width:720px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+    .info-card,.card{background:linear-gradient(145deg,var(--panel),rgba(16,29,48,.65));border:1px solid var(--line);border-radius:18px;padding:25px}
+    .info-row{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.93rem}.info-row:last-child{border:0}.info-row span:first-child{color:var(--muted)}
+    .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+    .skill{padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+    .skill h3{font-size:1.02rem;margin-bottom:8px}.skill p{color:var(--muted);font-size:.9rem;margin:0}
+    .tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+    .tag{font-size:.82rem;color:#d8e8f5;background:rgba(88,224,193,.08);border:1px solid rgba(88,224,193,.2);padding:7px 11px;border-radius:999px}
+    .project{margin-top:30px;display:grid;grid-template-columns:1fr 1.4fr;gap:28px;align-items:center}
+    .project-art{min-height:230px;border-radius:16px;background:linear-gradient(135deg,#123c4a,#162541 60%,#1b3049);display:grid;place-items:center;border:1px solid var(--line);font-size:4rem}
+    .project h3{font-size:1.5rem;margin-bottom:12px}.project p{color:var(--muted)}
+    .timeline{display:grid;gap:18px;margin-top:30px}
+    .job{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+    .job .date{color:var(--accent);font-size:.88rem;font-weight:700}.job h3{font-size:1.16rem;margin-bottom:5px}.job .org{color:var(--muted);font-size:.92rem}.job ul{color:var(--muted);padding-left:20px;margin:12px 0 0}
+    .education{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+    .education h3{font-size:1.1rem;margin-bottom:8px}.education p{color:var(--muted);margin:0}
+    .contact-box{padding:38px;border-radius:22px;background:linear-gradient(120deg,rgba(88,224,193,.12),rgba(19,36,58,.9));border:1px solid rgba(88,224,193,.25);display:flex;justify-content:space-between;align-items:center;gap:30px}
+    .contact-box p{color:var(--muted);margin-bottom:0}
+    footer{padding:28px 0;color:var(--muted);font-size:.86rem;text-align:center}
+    /* Motion enhancements */
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .hero-copy{animation:heroIn .9s ease both}
+    .portrait-wrap{animation:portraitIn 1s .12s ease both}
+    .portrait-wrap:after{content:"";position:absolute;inset:-7px;border:1px solid rgba(88,224,193,.22);border-radius:32px;animation:pulse 3.5s ease-in-out infinite;pointer-events:none}
+    .skill,.card,.info-card,.job{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+    .skill:hover,.card:hover,.info-card:hover{transform:translateY(-5px);border-color:rgba(88,224,193,.42);box-shadow:0 18px 42px rgba(0,0,0,.18)}
+    .tag{transition:background .2s ease,transform .2s ease}
+    .tag:hover{background:rgba(88,224,193,.17);transform:translateY(-2px)}
+    .typing-caret{display:inline-block;width:2px;height:.9em;background:var(--accent);margin-left:4px;vertical-align:-.05em;animation:blink .8s steps(2,start) infinite}
+    @keyframes heroIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes portraitIn{from{opacity:0;transform:translateX(24px) scale(.97)}to{opacity:1;transform:translateX(0) scale(1)}}
+    @keyframes pulse{0%,100%{transform:scale(1);opacity:.45}50%{transform:scale(1.025);opacity:.9}}
+    @keyframes blink{to{visibility:hidden}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;gap:45px;text-align:center;padding:65px 0}.hero p{margin-inline:auto}.actions{justify-content:center}.portrait-wrap{width:min(290px,78%);grid-row:1}.about-grid,.project,.education{grid-template-columns:1fr}.skills{grid-template-columns:1fr 1fr}.job{grid-template-columns:1fr;gap:8px}.contact-box{display:block;text-align:center}.contact-box .btn{margin-top:20px}.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#0b1728;padding:20px;flex-direction:column;gap:15px;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu{display:block}}
+    @media(max-width:430px){.skills{grid-template-columns:1fr}.wrap{width:min(100% - 30px,1120px)}section{padding:65px 0}}
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">RE<span>.</span>VOLPANE</a>
+    <button class="menu" aria-label="Toggle navigation" onclick="document.querySelector('.navlinks').classList.toggle('open')">Menu</button>
+    <div class="navlinks">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+<main>
+  <div class="wrap hero" id="home">
+    <div class="hero-copy">
+      <div class="eyebrow">Computer Science Graduate · Class of 2025</div>
+      <h1>Hello, I'm<br><span>Reynald Volpane.</span></h1>
+      <p>A Computer Science graduate passionate about <strong id="typing-text">software development</strong><span class="typing-caret" aria-hidden="true"></span>, web technologies, and practical IT solutions. I enjoy solving problems, building useful systems, and helping people make technology work better.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">Explore My Work</a>
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">View Resume ↗</a>
+      </div>
+    </div>
+    <div class="portrait-wrap"><img class="portrait" src="assets/profile.jpg" alt="Portrait of Reynald E. Volpane"></div>
+  </div>
+
+  <section id="about"><div class="wrap">
+    <div class="section-kicker">01 / About me</div><h2>Technology with purpose.</h2>
+    <div class="about-grid">
+      <p class="lead">I hold a Bachelor's Degree in Computer Science from St. Paul University, San Miguel. My background combines programming, technical support, and ICT teaching. Through my internship and work experiences, I have developed a practical approach to troubleshooting, collaboration, documentation, and helping others understand technology.</p>
+      <div class="info-card reveal">
+        <div class="info-row"><span>Name</span><strong>Reynald E. Volpane</strong></div>
+        <div class="info-row"><span>Degree</span><strong>BS Computer Science</strong></div>
+        <div class="info-row"><span>Graduated</span><strong>2025</strong></div>
+        <div class="info-row"><span>Location</span><strong>Philippines</strong></div>
+        <div class="info-row"><span>Email</span><strong><a href="mailto:reynaldesguerra3@gmail.com">Send an email ↗</a></strong></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="skills"><div class="wrap">
+    <div class="section-kicker">02 / Skills & tools</div><h2>My technical toolkit.</h2>
+    <p class="lead">A foundation in programming, web development, digital tools, and hands-on technical support.</p>
+    <div class="skills">
+      <div class="skill reveal"><h3>Programming</h3><p>Programming fundamentals and coding practices.</p><div class="tags"><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">Python</span><span class="tag">C</span><span class="tag">C++</span><span class="tag">C#</span><span class="tag">Ruby</span></div></div>
+      <div class="skill reveal"><h3>Web & Application</h3><p>Building and working with web and desktop technologies.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">.NET</span><span class="tag">Visual Basic .NET</span></div></div>
+      <div class="skill reveal"><h3>IT & Productivity</h3><p>Practical support and digital productivity skills.</p><div class="tags"><span class="tag">Troubleshooting</span><span class="tag">Gadget Repair</span><span class="tag">Microsoft Office</span><span class="tag">Digital Content</span></div></div>
+    </div>
+  </div></section>
+
+  <section id="projects"><div class="wrap">
+    <div class="section-kicker">03 / Featured project</div><h2>Work I'm proud of.</h2>
+    <div class="card project reveal">
+      <div class="project-art" aria-hidden="true">⌗</div>
+      <div><div class="eyebrow">Bachelor's Thesis</div><h3>FaculScan: A QR Code-Based Attendance Tracking System</h3>
+        <p>Developed a QR code-based system designed to track student attendance, improve recording accuracy, and reduce manual effort. Implemented frontend and backend features using JavaScript and PHP.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">QR Code</span><span class="tag">Attendance System</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="experience"><div class="wrap">
+    <div class="section-kicker">04 / Experience</div><h2>Where I've contributed.</h2>
+    <div class="timeline">
+      <article class="job reveal"><div class="date">Internship</div><div><h3>RAKSO CT</h3><div class="org">Software Development Intern</div><ul><li>Assisted with software development tasks, including coding and debugging in various programming languages.</li><li>Contributed to project documentation and testing procedures.</li><li>Collaborated with senior developers on multiple projects.</li></ul></div></article>
+      <article class="job reveal"><div class="date">Technical Support</div><div><h3>Santos Comtech Repair Shop</h3><div class="org">Technical Support / Staff</div><ul><li>Troubleshot and helped repair customer hardware and software issues.</li><li>Assisted with system and gadget maintenance and upgrades.</li><li>Managed and organized technical inventory and equipment.</li></ul></div></article>
+      <article class="job reveal"><div class="date">ICT Education</div><div><h3>Arellano University – Jose Abad Santos Campus</h3><div class="org">Senior High School ICT Teacher</div><ul><li>Taught Computer Programming, Animation, and Empowerment Technologies.</li><li>Prepared lesson plans, instructional materials, and assessments.</li><li>Served as ICT Club adviser, guiding student activities and technical development.</li></ul></div></article>
+      <article class="job reveal"><div class="date">Volunteer / Part-time</div><div><h3>Home Service Repair</h3><div class="org">Part-Time Home Service Repair</div><ul><li>Provided basic troubleshooting and repair services for electronics and gadgets for friends and family.</li></ul></div></article>
+    </div>
+  </div></section>
+
+  <section id="education"><div class="wrap">
+    <div class="section-kicker">05 / Education & certification</div><h2>Learning that moves me forward.</h2>
+    <div class="education">
+      <div class="card reveal"><h3>Bachelor's Degree in Computer Science</h3><p>St. Paul University, San Miguel · 2025</p><p style="margin-top:12px">Relevant coursework: Programming, Web Development, Systems Analysis.</p></div>
+      <div class="card reveal"><h3>Fire and Rescue Preparedness</h3><p>St. Paul University, San Miguel · 2024</p></div>
+    </div>
+  </div></section>
+
+  <section id="contact"><div class="wrap">
+    <div class="section-kicker">06 / Contact</div>
+    <div class="contact-box reveal"><div><h2>Let's connect.</h2><p>Open to opportunities where I can contribute my IT, programming, and problem-solving skills.</p></div><a class="btn primary" href="mailto:reynaldesguerra3@gmail.com">reynaldesguerra3@gmail.com ↗</a></div>
+    <div class="tags" style="margin-top:22px"><a class="tag" href="tel:09685802862">0968 580 2862</a><a class="tag" href="https://github.com/Sakura00-tech" target="_blank" rel="noopener">GitHub · Sakura00-tech ↗</a></div>
+  </div></section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Reynald E. Volpane · Built with purpose and code.</div></footer>
+<script>
+  // Keep the footer year current.
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Reveal sections smoothly as visitors scroll.
+  const revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach(item => revealObserver.observe(item));
+  } else {
+    revealItems.forEach(item => item.classList.add('visible'));
+  }
+
+  // Rotate a few professional focus areas in the hero introduction.
+  const typingTarget = document.getElementById('typing-text');
+  const phrases = ['software development', 'web technologies', 'IT support', 'problem-solving'];
+  let phraseIndex = 0;
+  let letterIndex = phrases[0].length;
+  let deleting = false;
+  function typePhrase() {
+    if (!typingTarget || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const phrase = phrases[phraseIndex];
+    if (!deleting) {
+      letterIndex++;
+      typingTarget.textContent = phrase.slice(0, letterIndex);
+      if (letterIndex >= phrase.length) {
+        deleting = true;
+        setTimeout(typePhrase, 1350);
+        return;
+      }
+    } else {
+      letterIndex--;
+      typingTarget.textContent = phrase.slice(0, letterIndex);
+      if (letterIndex <= 0) {
+        deleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+      }
+    }
+    setTimeout(typePhrase, deleting ? 38 : 72);
+  }
+  setTimeout(() => {
+    deleting = true;
+    typePhrase();
+  }, 1800);
+
+  // Close the mobile navigation after choosing a section.
+  document.querySelectorAll('.navlinks a').forEach(link => {
+    link.addEventListener('click', () => document.querySelector('.navlinks').classList.remove('open'));
+  });
+</script>
+</body>
+</html>
